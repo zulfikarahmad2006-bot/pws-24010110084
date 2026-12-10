@@ -1,58 +1,47 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# REST API Wilayah: Province, City, dan District
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+- Nama: Zulfikar Ahmad
+- NIM: 24010110084
 
-## About Laravel
+## Perhitungan Nomor Provinsi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+84 mod 38 = 8, nomor provinsi = 8 + 1 = 9 (Kep. Bangka Belitung, kode wilayah 19)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Daftar Endpoint
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Semua URL diawali `/api` dan dikirim dengan header `Accept: application/json`.
 
-## Learning Laravel
+### City
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Method | URL | Keterangan | Status |
+|---|---|---|---|
+| GET | /cities | Daftar kota, paginasi 10 per halaman, urut code | 200 |
+| GET | /provinces/{province}/cities | Daftar kota di satu provinsi | 200 / 404 |
+| GET | /cities/{city} | Detail kota beserta data province | 200 / 404 |
+| POST | /cities | Tambah kota | 201 / 422 |
+| PUT / PATCH | /cities/{city} | Ubah kota (PUT wajib lengkap, PATCH boleh sebagian) | 200 / 422 |
+| DELETE | /cities/{city} | Hapus kota (soft delete) | 204 / 409 |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### District
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Method | URL | Keterangan | Status |
+|---|---|---|---|
+| GET | /districts | Daftar kecamatan, paginasi 10 per halaman, urut code | 200 |
+| GET | /cities/{city}/districts | Daftar kecamatan di satu kota | 200 / 404 |
+| GET | /districts/{district} | Detail kecamatan beserta data city | 200 / 404 |
+| POST | /districts | Tambah kecamatan | 201 / 422 |
+| PUT / PATCH | /districts/{district} | Ubah kecamatan (PUT wajib lengkap, PATCH boleh sebagian) | 200 / 422 |
+| DELETE | /districts/{district} | Hapus kecamatan (soft delete) | 204 |
 
-## Agentic Development
+## Aturan Penghapusan
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- Province yang masih punya City tidak dapat dihapus (409, `Province still has cities.`).
+- City yang masih punya District tidak dapat dihapus (409, `City still has districts.`).
 
-```bash
-composer require laravel/boost --dev
+## Menjalankan Project
 
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. `composer install`
+2. Salin `.env.example` menjadi `.env`, lalu atur database (`DB_CONNECTION=mariadb`, `DB_DATABASE=webservice-laravel`)
+3. `php artisan key:generate`
+4. `php artisan migrate:fresh --seed`
+5. `php artisan serve`
