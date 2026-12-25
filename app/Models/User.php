@@ -38,4 +38,9 @@ class User extends Authenticatable implements JWTSubject
     {
         return $this->role === 'admin';
     }
+
+    public function isOperator(): bool
+    {
+        return $this->role === 'operator';
+    }
 }

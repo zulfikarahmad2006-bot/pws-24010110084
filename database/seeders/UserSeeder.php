@@ -18,5 +18,12 @@ class UserSeeder extends Seeder
             ['email' => 'user@example.com'],
             ['name' => 'Mahasiswa', 'password' => 'user123', 'role' => 'user'],
         );
+
+        User::factory()->create([
+            'name' => 'Operator',
+            'email' => 'operator@example.com',
+            'password' => 'operator123',
+            'role' => 'operator',
+        ]);
     }
 }

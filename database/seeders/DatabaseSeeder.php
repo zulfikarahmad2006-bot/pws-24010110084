@@ -21,5 +21,12 @@ class DatabaseSeeder extends Seeder
             DistrictSeeder::class,
             UserSeeder::class,
         ]);
+
+        $this->call([
+            ProvinceSeeder::class,
+            CitySeeder::class,
+            DistrictSeeder::class,
+            UserSeeder::class,
+        ]);
     }
 }
