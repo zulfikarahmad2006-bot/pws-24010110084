@@ -43,5 +43,49 @@ Semua URL diawali `/api` dan dikirim dengan header `Accept: application/json`.
 1. `composer install`
 2. Salin `.env.example` menjadi `.env`, lalu atur database (`DB_CONNECTION=mariadb`, `DB_DATABASE=webservice-laravel`)
 3. `php artisan key:generate`
-4. `php artisan migrate:fresh --seed`
-5. `php artisan serve`
+4. `php artisan jwt:secret`
+5. `php artisan migrate:fresh --seed`
+6. `php artisan serve`
+
+
+## Tugas 3: JWT dan Hak Akses
+
+| Endpoint | Tanpa token | user | operator | admin |
+|---|---|---|---|---|
+| GET semua endpoint provinces, cities, districts | 401 | 200 | 200 | 200 |
+| POST, PUT, PATCH, DELETE /api/provinces | 401 | 403 | 403 | ✓ |
+| POST, PUT, PATCH, DELETE /api/cities dan /api/districts | 401 | 403 | ✓ | ✓ |
+| POST /api/cities/{id}/restore dan /api/districts/{id}/restore | 401 | 403 | 403 | ✓ |
+
+Akun uji:
+
+| Email | Password | Role |
+|---|---|---|
+| admin@example.com | admin123 | admin |
+| operator@example.com | operator123 | operator |
+| user@example.com | user123 | user |
+
+### Contoh restore berhasil (200)
+
+`POST /api/cities/6/restore` dengan token admin:
+
+```json
+{
+  "data": {
+    "id": 6,
+    "province_id": 3,
+    "code": "99.99",
+    "name": "Kota Uji"
+  }
+}
+```
+
+### Contoh restore ditolak (409)
+
+`POST /api/cities/8/restore` dengan token admin, ketika provinsinya sudah dihapus:
+
+```json
+{
+  "message": "Province is deleted."
+}
+```
