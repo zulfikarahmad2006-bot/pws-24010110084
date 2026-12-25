@@ -31,7 +31,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (HttpExceptionInterface $e, Request $request) {
             if ($request->is('api/*')) {
                 $message = match (true) {
-                    $e->getPrevious() instanceof ModelNotFoundException => 'Data not found.',
+                    $e->getPrevious() instanceof ModelNotFoundException
+                        => 'Data not found.',
                     $e instanceof NotFoundHttpException => 'Endpoint not found.',
                     default => $e->getMessage(),
                 };
@@ -46,7 +47,6 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Token tidak ada, rusak, kedaluwarsa, atau sudah di-blacklist -> 401
         $exceptions->dontReport(JWTException::class);
-
         $exceptions->render(function (JWTException $e, Request $request) {
             if ($request->is('api/*')) {
                 return response()->json(['message' => $e->getMessage()], 401);
